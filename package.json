@@ -1,0 +1,51 @@
+{
+  "name": "cdx",
+  "version": "0.1.0",
+  "description": "A picker-wheel folder navigator for your terminal",
+  "type": "module",
+  "module": "src/index.ts",
+  "license": "MIT",
+  "author": "Noar.Company",
+  "homepage": "https://github.com/Felipevieiraemp/cdx#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Felipevieiraemp/cdx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Felipevieiraemp/cdx/issues"
+  },
+  "keywords": [
+    "cd",
+    "cli",
+    "tui",
+    "terminal",
+    "navigation",
+    "fuzzy",
+    "frecency",
+    "zoxide",
+    "picker",
+    "folder",
+    "ink",
+    "bun"
+  ],
+  "bin": {
+    "cdx": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build:win": "bun build --compile --target=bun-windows-x64 --outfile=dist/cdx.exe ./src/index.ts",
+    "build:linux": "bun build --compile --target=bun-linux-x64 --outfile=dist/cdx ./src/index.ts",
+    "build": "bun run build:win && bun run build:linux",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "ink": "^5.2.0",
+    "react": "^18.3.1",
+    "react-devtools-core": "^7.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/bun": "latest",
+    "typescript": "^5.6.3"
+  }
+}
