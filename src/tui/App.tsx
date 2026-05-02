@@ -22,6 +22,9 @@ type Props = {
 
 type Pane = 'drives' | 'folders';
 
+const IS_MAC = process.platform === 'darwin';
+const KEY_NEW = IS_MAC ? '⌃N' : 'Ctrl+N';
+
 function pathSegments(p: string): string[] {
   if (process.platform === 'win32') {
     return p.split(/[\\/]+/).filter(Boolean);
@@ -413,7 +416,7 @@ export function App({ startDir, initialQuery, onSelect, onCancel }: Props) {
             {'   '}
             <Text color={C.textDim}>/</Text> {query ? 'searching' : 'search'}
             {'   '}
-            <Text color={C.textDim}>^N</Text> new
+            <Text color={C.textDim}>{KEY_NEW}</Text> new
             {'   '}
             <Text color={C.textDim}>esc</Text> quit
           </Text>
